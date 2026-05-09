@@ -1,0 +1,186 @@
+{
+  "schedule": [
+    {
+      "time": "07:00",
+      "type": ["wake", "feed"],
+      "description": "Wake up, drink 4oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+    },
+    {
+      "time": "8:00",
+      "type": "feed",
+      "description": "Whenever you have Addie eating breakfast, he can eat a yogurt pouch"
+    },
+    {
+      "time": "9:00",
+      "type": "feed",
+      "description": "2oz bottle before his nap"
+    },
+    {
+      "time": "9:30",
+      "type": "sleep",
+      "description": "Down for nap from 9:30-11"
+    },
+    {
+      "time": "11:00",
+      "type": ["wake", "feed"],
+      "description": "Wake up, drink 3oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+    },
+    {
+      "time": "12:30",
+      "type": "feed",
+      "description": "Give him a pouch from the cabinet during lunch"
+    },
+    {
+      "time": "13:30",
+      "type": "feed",
+      "description": "2oz bottle before his nap"
+    },
+    {
+      "time": "14:00",
+      "type": "sleep",
+      "description": "Down for nap from 2-3:30"
+    },
+    {
+      "time": "15:30",
+      "type": ["wake", "feed"],
+      "description": "Wake up, drink 3oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+    },
+    {
+      "time": "17:30",
+      "type": "feed",
+      "description": "Give him a pouch from the cabinet during dinner. Sometimes he's still hungry here after one so we give him an applesauce too."
+    },
+    {
+      "time": "18:30",
+      "type": "feed",
+      "description": "Prepare 2oz bottle for bedtime\n\nBedtime routine: \n- In his room\n- Diaper/jammies/sleep sack\n- 2oz bottle\n- \"Hey Look at You\" book\n- Pray\n- White noise (sound, no light)\n- Light off, ceiling fan on\n- Sing and leave"
+    },
+    {
+      "time": "19:00",
+      "type": "sleep",
+      "description": "Bedtime - down for the night. \n\nSad boy? Press sleep help!"
+    }
+  ],
+  "sleep": {
+    "title": "Sleep Decision Helper",
+    "useTimeBasedFlow": true,
+    "questions": [
+      {
+        "id": "cribTime",
+        "text": "How long has he been in his crib?",
+        "type": "choice",
+        "options": [
+          "Less than 30 minutes",
+          "30 minutes - 1 hour",
+          "1 - 1.5 hours",
+          "1.5 hours"
+        ]
+      }
+    ],
+    "timeBasedResults": {
+      "leaveAndCheck": {
+        "action": "Leave and Check",
+        "explanation": "If he has been sad for 10 <b>consistent</b> minutes, crack the door and sing to him. Any time he is quiet for 20+ seconds, reset this 10 minute timer.\n\nPicking him up will calm him down but he will almost definitely be <b>more sad</b> next time you try to put him down\n\nIf he's having a hard time falling asleep, you can make sure:\n- It is pitch black in his room\n- Curtains are closed\n- White noise is on\n- No lights coming from white noise machine\n- Hall white noise is on"
+      },
+      "tenAndGetUp": {
+        "action": "A little early, but it's ok",
+        "explanation": "If he has been sad for 10 <b>consistent</b> minutes, get him up!\n\nA tip: Go get the bottle warmer going so you can get him milk right away"
+      },
+      "getUp": {
+        "action": "Good to go!",
+        "explanation": "Start the bottle warmer and go get him up!"
+      },
+      "earlyNap": {
+        "action": "Having trouble falling asleep",
+        "explanation": "Sing every 10 minutes until it has been 30 minutes. If he is softly sad, keep singing until the 1 hr mark.\n\nHe often falls back asleep by himself when he wakes up this early!\n\nIf he is still very sad at the 30 minute mark, you can put him in the car and drive him around until his wake up time. He sleeps great in the car usually."
+      },
+      "veryShortNap": {
+        "action": "Very Short Nap",
+        "explanation": "Wait 20 minutes to give him a chance to fall back asleep. Get him up if he's sad for 20 <b>consistent</b> minutes."
+      },
+      "shortNap": {
+        "action": "Short Nap",
+        "explanation": "We usually still let him wait 20 minutes but you can get him if he's very sad"
+      },
+      "shortNapAfternoon": {
+        "action": "Short Nap",
+        "explanation": "We usually still let him wait 20 minutes or until his normal wake up time, but you can get him if he's very sad\n\nConsider moving bedtime up a little bit tonight if his second nap was short"
+      },
+      "awake": {
+        "action": "He's Awake",
+        "explanation": "If he's fussing maybe he needs a new diaper?"
+      }
+    }
+  },
+  "feed": {
+    "title": "Bottle Warmer Instructions",
+    "questions": [
+      {
+        "id": "size",
+        "text": "Bottle size?",
+        "type": "choice",
+        "options": ["2oz", "3oz", "4oz"]
+      },
+      {
+        "id": "cold",
+        "text": "Is the milk cold or room temperature?",
+        "type": "choice",
+        "options": ["Cold", "Room Temp"]
+      }
+    ],
+    "decisions": [
+      {
+        "conditions": {
+          "size": "2oz",
+          "cold": "Cold"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Cold\" x 2, \"Steady warm\""
+      },
+      {
+        "conditions": {
+          "size": "2oz",
+          "cold": "Room Temp"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Room Temp\" x 2, \"Steady warm\""
+      },
+      {
+        "conditions": {
+          "size": "3oz",
+          "cold": "Cold"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Cold\" x 3, \"Steady warm\""
+      },
+      {
+        "conditions": {
+          "size": "3oz",
+          "cold": "Room Temp"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Room Temp\" x 3, \"Steady warm\""
+      },
+      {
+        "conditions": {
+          "size": "4oz",
+          "cold": "Cold"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Cold\" x 4, \"Steady warm\""
+      },
+      {
+        "conditions": {
+          "size": "4oz",
+          "cold": "Room Temp"
+        },
+        "action": "Bottle Warmer Instructions",
+        "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", \"Room Temp\" x 4, \"Steady warm\""
+      }
+    ],
+    "defaultAction": {
+      "action": "Bottle Warmer Instructions",
+      "explanation": "1. Fill the bottle with milk and put it in the warmer.\n\n2. Add room temp water so that it matches the line of the milk.\n\n3. Press \"On\", then select temperature and size, then Steady warm"
+    }
+  }
+}

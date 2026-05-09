@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elliott Decision Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .schedule-info {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .schedule-section {
+            margin-bottom: 15px;
+        }
+
+        .schedule-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #667eea;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .schedule-item.current {
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0e8ff 100%);
+            border-left-color: #fa709a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .schedule-time {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            min-width: 60px;
+        }
+
+        .schedule-icon {
+            font-size: 1.5rem;
+        }
+
+        .schedule-description {
+            flex: 1;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .schedule-type {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .action-button {
+            width: 100%;
+            min-height: 120px;
+            font-size: 2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .action-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .sleep-button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .sleep-button:hover {
+            background: linear-gradient(135deg, #3a9bef 0%, #00d9e5 100%);
+        }
+
+        .feed-button {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .feed-button:hover {
+            background: linear-gradient(135deg, #e9608b 0%, #f5d231 100%);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+        }
+
+        /* Question Flow Styles */
+        .question-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            text-align: center;
+        }
+
+        .question-progress {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .question-hint {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-button {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #333;
+        }
+
+        .option-button:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .option-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Result Styles */
+        .result-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .result-container.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .result-icon {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .result-action {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-explanation {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .back-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Schedule View Button */
+        .schedule-view-button {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .schedule-view-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .schedule-view-button:active {
+            transform: translateY(0);
+        }
+
+        /* Full Schedule View */
+        .full-schedule-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .full-schedule-container.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .full-schedule-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .full-schedule-list {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .timeline-container {
+            display: grid;
+            grid-template-columns: 60px 1fr 1fr;
+            gap: 10px;
+        }
+
+        .timeline-hours-column {
+            display: flex;
+            flex-direction: column;
+            padding-top: 25px; /* Match the header height (10px padding + 5px margin-bottom + 10px padding) */
+        }
+
+        .timeline-hour-label {
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 0.75rem;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .timeline-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-column-header {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #667eea;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-bar-container {
+            position: relative;
+            flex: 1;
+            background: #f5f5f5;
+            border-radius: 6px;
+            min-height: 720px;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 29px,
+                #ddd 29px,
+                #ddd 30px
+            );
+        }
+
+        .timeline-block {
+            position: absolute;
+            width: 100%;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-block.nighttime {
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .timeline-block.nap {
+            background: linear-gradient(180deg, #fa709a 0%, #fee140 100%);
+        }
+
+        /* ========== ADMIN MENU STYLES - REMOVE THIS SECTION TO DISABLE ADMIN ========== */
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .admin-toggle:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+
+        .admin-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            min-width: 280px;
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .admin-section {
+            margin-bottom: 15px;
+        }
+
+        .admin-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .admin-time-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: monospace;
+        }
+
+        .admin-button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 8px;
+        }
+
+        .admin-button:hover {
+            background: #5568d3;
+        }
+
+        .admin-button.reset {
+            background: #fa709a;
+        }
+
+        .admin-button.reset:hover {
+            background: #e9608b;
+        }
+
+        .admin-info {
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+        /* ========== END ADMIN MENU STYLES ========== */
+
+        @media (min-width: 768px) {
+            .button-container {
+                flex-direction: row;
+            }
+
+            .action-button {
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👶 Elliott Decision Helper</h1>
+        
+        <!-- Schedule Display -->
+        <div id="scheduleInfo" class="schedule-info">
+            <div class="schedule-section">
+                <div class="schedule-label">Current Activity</div>
+                <div id="currentActivity" class="schedule-item current">
+                    <span class="schedule-time">--:--</span>
+                    <span class="schedule-icon">⏰</span>
+                    <span class="schedule-description">Loading schedule...</span>
+                </div>
+            </div>
+            <div class="schedule-section">
+                <div class="schedule-label">Next Up</div>
+                <div id="nextActivity" class="schedule-item">
+                    <span class="schedule-time">--:--</span>
+                    <span class="schedule-icon">⏰</span>
+                    <span class="schedule-description">Loading schedule...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Menu -->
+        <div id="mainMenu" class="button-container">
+            <button class="action-button sleep-button" onclick="startFlow('sleep')">
+                <span class="icon">😭</span>
+                <span>Sleep help</span>
+            </button>
+            <button class="action-button feed-button" onclick="startFlow('feed')">
+                <span class="icon">🍼</span>
+                <span>Feed help</span>
+            </button>
+        </div>
+        
+        <button class="schedule-view-button" onclick="showFullSchedule()">
+            📅 Full Day Schedule
+        </button>
+
+        <!-- Question Flow -->
+        <div id="questionContainer" class="question-container">
+            <div class="question-title" id="flowTitle"></div>
+            <div class="question-progress" id="questionProgress"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="question-hint" id="questionHint"></div>
+            <div class="options-container" id="optionsContainer"></div>
+        </div>
+
+        <!-- Result Display -->
+        <div id="resultContainer" class="result-container">
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-action" id="resultAction"></div>
+            <div class="result-explanation" id="resultExplanation"></div>
+            <button class="back-button" onclick="resetFlow()">Start Over</button>
+        </div>
+
+        <!-- Full Schedule Display -->
+        <div id="fullScheduleContainer" class="full-schedule-container">
+            <div class="full-schedule-title">📅 Full Day Schedule</div>
+            <div id="fullScheduleList" class="full-schedule-list"></div>
+            <button class="back-button" onclick="closeFullSchedule()">Close</button>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN MENU HTML - REMOVE THIS SECTION TO DISABLE ADMIN ========== -->
+    <button class="admin-toggle" onclick="toggleAdmin()">⚙️</button>
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-title">Admin Options</div>
+        
+        <div class="admin-section">
+            <div class="admin-label">Mock Time (HH:MM)</div>
+            <input type="time" id="mockTimeInput" class="admin-time-input">
+        </div>
+        
+        <button class="admin-button" onclick="setMockTime()">Set Mock Time</button>
+        <button class="admin-button" onclick="addThirtyMinutes()">+30 Minutes</button>
+        <button class="admin-button reset" onclick="resetMockTime()">Use Real Time</button>
+        
+        <div class="admin-info" id="adminInfo">
+            Using real time
+        </div>
+    </div>
+    <!-- ========== END ADMIN MENU HTML ========== -->
+
+    <script>
+        let config = null;
+        let currentFlow = null;
+        let currentQuestionIndex = 0;
+        let answers = {};
+
+        // ========== ADMIN FUNCTIONALITY - REMOVE THIS SECTION TO DISABLE ADMIN ==========
+        let mockTime = null;
+
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('active');
+        }
+
+        function setMockTime() {
+            const input = document.getElementById('mockTimeInput');
+            if (input.value) {
+                mockTime = input.value;
+                document.getElementById('adminInfo').textContent = `Mock time: ${mockTime}`;
+                updateSchedule();
+            }
+        }
+
+        function resetMockTime() {
+            mockTime = null;
+            document.getElementById('mockTimeInput').value = '';
+            document.getElementById('adminInfo').textContent = 'Using real time';
+            updateSchedule();
+        }
+
+        function addThirtyMinutes() {
+            // If no mock time is set, use current time
+            if (!mockTime) {
+                const now = new Date();
+                mockTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            }
+            
+            // Add 30 minutes to mock time
+            const [hours, minutes] = mockTime.split(':').map(Number);
+            let totalMinutes = hours * 60 + minutes + 30;
+            
+            // Handle day wrap-around
+            if (totalMinutes >= 1440) {
+                totalMinutes = totalMinutes % 1440;
+            }
+            
+            const newHours = Math.floor(totalMinutes / 60);
+            const newMinutes = totalMinutes % 60;
+            mockTime = `${newHours.toString().padStart(2, '0')}:${newMinutes.toString().padStart(2, '0')}`;
+            
+            // Update input and display
+            document.getElementById('mockTimeInput').value = mockTime;
+            document.getElementById('adminInfo').textContent = `Mock time: ${mockTime}`;
+            updateSchedule();
+        }
+
+        function getCurrentTime() {
+            if (mockTime) {
+                const [hours, minutes] = mockTime.split(':').map(Number);
+                return hours * 60 + minutes;
+            }
+            const now = new Date();
+            return now.getHours() * 60 + now.getMinutes();
+        }
+        // ========== END ADMIN FUNCTIONALITY ==========
+
+        // Load configuration
+        async function loadConfig() {
+            try {
+                const response = await fetch('config.json');
+                config = await response.json();
+            } catch (error) {
+                console.error('Error loading config:', error);
+                alert('Error loading configuration. Please refresh the page.');
+            }
+        }
+
+        // Start a decision flow
+        function startFlow(flowType) {
+            currentFlow = flowType;
+            currentQuestionIndex = 0;
+            answers = {};
+            
+            document.getElementById('mainMenu').classList.add('hidden');
+            
+            // For sleep flow with time-based logic, check if we need to ask questions
+            if (flowType === 'sleep' && config[flowType].useTimeBasedFlow) {
+                const currentTime = getCurrentTime();
+                const decimalTime = Math.floor(currentTime / 60) + ((currentTime % 60) / 60);
+                const isMorningNap = decimalTime >= 9 && decimalTime < 11.5;
+                const isAfternoonNap = decimalTime >= 13.5 && decimalTime < 16;
+                
+                // Only show questions during nap times
+                if (isMorningNap || isAfternoonNap) {
+                    document.getElementById('questionContainer').classList.add('active');
+                    document.getElementById('flowTitle').textContent = config[flowType].title;
+                    showQuestion();
+                } else {
+                    // Skip questions and go directly to result
+                    showResult();
+                }
+            } else {
+                document.getElementById('questionContainer').classList.add('active');
+                document.getElementById('flowTitle').textContent = config[flowType].title;
+                showQuestion();
+            }
+        }
+
+        // Display current question
+        function showQuestion() {
+            const flowConfig = config[currentFlow];
+            const question = flowConfig.questions[currentQuestionIndex];
+            
+            document.getElementById('questionProgress').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${flowConfig.questions.length}`;
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('questionHint').textContent = question.hint || '';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option;
+                button.onclick = () => selectOption(question.id, option);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Handle option selection
+        function selectOption(questionId, answer) {
+            answers[questionId] = answer;
+            
+            const flowConfig = config[currentFlow];
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < flowConfig.questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // Determine and show result
+        function showResult() {
+            const flowConfig = config[currentFlow];
+            let matchedDecision = null;
+            
+            // Handle time-based flow for sleep helper
+            if (currentFlow === 'sleep' && flowConfig.useTimeBasedFlow) {
+                matchedDecision = getTimeBasedSleepResult();
+            } else {
+                // Find matching decision based on answers
+                for (const decision of flowConfig.decisions) {
+                    let matches = true;
+                    for (const [key, value] of Object.entries(decision.conditions)) {
+                        if (answers[key] !== value) {
+                            matches = false;
+                            break;
+                        }
+                    }
+                    if (matches) {
+                        matchedDecision = decision;
+                        break;
+                    }
+                }
+                
+                // Use default if no match found
+                if (!matchedDecision) {
+                    matchedDecision = flowConfig.defaultAction;
+                }
+            }
+            
+            // Display result
+            document.getElementById('questionContainer').classList.remove('active');
+            document.getElementById('resultContainer').classList.add('active');
+            
+            const icon = currentFlow === 'sleep' ? '😴' : '🍼';
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultAction').textContent = matchedDecision.action;
+            // Use innerHTML to support HTML tags like <b>, <br>, etc.
+            document.getElementById('resultExplanation').innerHTML = matchedDecision.explanation;
+        }
+
+        // Get time-based sleep result
+        function getTimeBasedSleepResult() {
+            const flowConfig = config.sleep;
+            const currentTime = getCurrentTime();
+            const currentHour = Math.floor(currentTime / 60);
+            const currentMinute = currentTime % 60;
+            
+            // Convert to decimal hours for easier comparison
+            const decimalTime = currentHour + (currentMinute / 60);
+            
+            // 7pm (19:00) to 6am (6:00) - leaveAndCheck
+            if (decimalTime >= 19 || decimalTime < 6) {
+                return flowConfig.timeBasedResults.leaveAndCheck;
+            }
+            
+            // 6:00-6:30am - tenAndGetUp
+            if (decimalTime >= 6 && decimalTime < 6.5) {
+                return flowConfig.timeBasedResults.tenAndGetUp;
+            }
+            
+            // 6:30-7:30am - getUp
+            if (decimalTime >= 6.5 && decimalTime < 7.5) {
+                return flowConfig.timeBasedResults.getUp;
+            }
+            
+            // 7:30-9am - awake
+            if (decimalTime >= 7.5 && decimalTime < 9) {
+                return flowConfig.timeBasedResults.awake;
+            }
+            
+            // 9-11:30am or 1:30-4pm - ask about crib time
+            const isMorningNap = decimalTime >= 9 && decimalTime < 11.5;
+            const isAfternoonNap = decimalTime >= 13.5 && decimalTime < 16;
+            
+            if (isMorningNap || isAfternoonNap) {
+                const cribTime = answers.cribTime;
+                
+                if (cribTime === "Less than 30 minutes") {
+                    return flowConfig.timeBasedResults.earlyNap;
+                } else if (cribTime === "30 minutes - 1 hour") {
+                    return flowConfig.timeBasedResults.veryShortNap;
+                } else if (cribTime === "1 - 1.5 hours") {
+                    // Use special afternoon version if it's afternoon nap
+                    if (isAfternoonNap) {
+                        return flowConfig.timeBasedResults.shortNapAfternoon;
+                    }
+                    return flowConfig.timeBasedResults.shortNap;
+                } else if (cribTime === "1.5 hours") {
+                    return flowConfig.timeBasedResults.getUp;
+                }
+            }
+            
+            // Default to awake for any other time
+            return flowConfig.timeBasedResults.awake;
+        }
+
+        // Reset to main menu
+        function resetFlow() {
+            document.getElementById('resultContainer').classList.remove('active');
+            document.getElementById('questionContainer').classList.remove('active');
+            document.getElementById('mainMenu').classList.remove('hidden');
+            
+            currentFlow = null;
+            currentQuestionIndex = 0;
+            answers = {};
+        }
+
+        // Get icon for activity type(s)
+        function getActivityIcon(type) {
+            const icons = {
+                'sleep': '😴',
+                'nap': '😴',
+                'wake': '☀️',
+                'feed': '🍼'
+            };
+            
+            // Handle array of types
+            if (Array.isArray(type)) {
+                return type.map(t => icons[t] || '⏰').join(' ');
+            }
+            
+            // Handle single type
+            return icons[type] || '⏰';
+        }
+
+        // Convert 24h time to 12h format with AM/PM
+        function formatTime12Hour(time24) {
+            const [hours, minutes] = time24.split(':').map(Number);
+            const period = hours >= 12 ? 'PM' : 'AM';
+            const hours12 = hours % 12 || 12;
+            return `${hours12}:${minutes.toString().padStart(2, '0')} ${period}`;
+        }
+
+        // Update schedule display
+        function updateSchedule() {
+            if (!config || !config.schedule) return;
+
+            const currentTime = getCurrentTime(); // Use mock time if set
+            
+            let currentActivity = null;
+            let nextActivity = null;
+            
+            // Convert schedule times to minutes and find current/next
+            const scheduleWithMinutes = config.schedule.map(item => {
+                const [hours, minutes] = item.time.split(':').map(Number);
+                return {
+                    ...item,
+                    minutes: hours * 60 + minutes
+                };
+            });
+            
+            // Find current and next activities
+            for (let i = 0; i < scheduleWithMinutes.length; i++) {
+                const item = scheduleWithMinutes[i];
+                const nextItem = scheduleWithMinutes[i + 1] || scheduleWithMinutes[0]; // wrap to start
+                
+                if (currentTime >= item.minutes && (i === scheduleWithMinutes.length - 1 || currentTime < nextItem.minutes)) {
+                    currentActivity = item;
+                    nextActivity = nextItem;
+                    break;
+                }
+            }
+            
+            // If we're before the first item of the day
+            if (!currentActivity) {
+                currentActivity = scheduleWithMinutes[scheduleWithMinutes.length - 1];
+                nextActivity = scheduleWithMinutes[0];
+            }
+            
+            // Update current activity display
+            const currentEl = document.getElementById('currentActivity');
+            currentEl.innerHTML = `
+                <span class="schedule-time">${formatTime12Hour(currentActivity.time)}</span>
+                <span class="schedule-icon">${getActivityIcon(currentActivity.type)}</span>
+                <span class="schedule-description">${currentActivity.description}</span>
+            `;
+            
+            // Update next activity display
+            const nextEl = document.getElementById('nextActivity');
+            nextEl.innerHTML = `
+                <span class="schedule-time">${formatTime12Hour(nextActivity.time)}</span>
+                <span class="schedule-icon">${getActivityIcon(nextActivity.type)}</span>
+                <span class="schedule-description">${nextActivity.description}</span>
+            `;
+        }
+
+        // Show full schedule
+        function showFullSchedule() {
+            // Hide main menu
+            document.getElementById('mainMenu').classList.add('hidden');
+            document.querySelector('.schedule-view-button').classList.add('hidden');
+            document.getElementById('scheduleInfo').classList.add('hidden');
+            
+            // Build vertical timeline visualization
+            const scheduleList = document.getElementById('fullScheduleList');
+            
+            // Create hour labels column
+            let hoursHTML = '<div class="timeline-hours-column">';
+            for (let i = 0; i < 24; i++) {
+                const hour = i === 0 ? '12a' : i < 12 ? i + 'a' : i === 12 ? '12p' : (i - 12) + 'p';
+                hoursHTML += `<div class="timeline-hour-label">${hour}</div>`;
+            }
+            hoursHTML += '</div>';
+            
+            // Elliott's schedule
+            const elliottBlocks = [
+                { start: 0, end: 7, type: 'nighttime', label: '😴 Night' },
+                { start: 9.5, end: 11, type: 'nap', label: '😴 Nap' },
+                { start: 14, end: 15.5, type: 'nap', label: '😴 Nap' },
+                { start: 19, end: 24, type: 'nighttime', label: '😴 Night' }
+            ];
+            
+            let elliottHTML = '<div class="timeline-column">';
+            elliottHTML += '<div class="timeline-column-header">👶 Elliott</div>';
+            elliottHTML += '<div class="timeline-bar-container">';
+            elliottBlocks.forEach(block => {
+                const top = (block.start / 24) * 100;
+                const height = ((block.end - block.start) / 24) * 100;
+                elliottHTML += `<div class="timeline-block ${block.type}" style="top: ${top}%; height: ${height}%;">${block.label}</div>`;
+            });
+            elliottHTML += '</div></div>';
+            
+            // Addie's schedule
+            const addieBlocks = [
+                { start: 0, end: 7.5, type: 'nighttime', label: '😴 Night' },
+                { start: 13, end: 15, type: 'nap', label: '😴 Nap' },
+                { start: 19, end: 24, type: 'nighttime', label: '😴 Night' }
+            ];
+            
+            let addieHTML = '<div class="timeline-column">';
+            addieHTML += '<div class="timeline-column-header">👧 Addie</div>';
+            addieHTML += '<div class="timeline-bar-container">';
+            addieBlocks.forEach(block => {
+                const top = (block.start / 24) * 100;
+                const height = ((block.end - block.start) / 24) * 100;
+                addieHTML += `<div class="timeline-block ${block.type}" style="top: ${top}%; height: ${height}%;">${block.label}</div>`;
+            });
+            addieHTML += '</div></div>';
+            
+            scheduleList.innerHTML = `<div class="timeline-container">${hoursHTML}${elliottHTML}${addieHTML}</div>`;
+            
+            // Show full schedule container
+            document.getElementById('fullScheduleContainer').classList.add('active');
+        }
+
+        // Close full schedule
+        function closeFullSchedule() {
+            document.getElementById('fullScheduleContainer').classList.remove('active');
+            document.getElementById('mainMenu').classList.remove('hidden');
+            document.querySelector('.schedule-view-button').classList.remove('hidden');
+            document.getElementById('scheduleInfo').classList.remove('hidden');
+        }
+
+        // Initialize app
+        async function init() {
+            await loadConfig();
+            updateSchedule();
+            // Update schedule every minute
+            setInterval(updateSchedule, 60000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
