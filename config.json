@@ -80,7 +80,7 @@
     "timeBasedResults": {
       "leaveAndCheck": {
         "action": "Leave and Check",
-        "explanation": "If he has been sad for 10 <b>consistent</b> minutes, crack the door and sing to him. Any time he is quiet for 20+ seconds, reset this 10 minute timer.\n\nPicking him up will calm him down but he will almost definitely be <b>more sad</b> next time you try to put him down\n\nIf he's having a hard time falling asleep, you can make sure:\n- It is pitch black in his room\n- Curtains are closed\n- White noise is on\n- No lights coming from white noise machine\n- Hall white noise is on"
+        "explanation": "If he has been sad for 10 <b>consistent</b> minutes, crack the door and sing to him. Any time he is quiet for 20+ seconds, reset this 10 minute timer.\n\nPicking him up will almost definitely make him <b>more sad</b> next time you try to put him down\n\nIf he's having a hard time falling asleep, you can make sure:\n- It is pitch black in his room\n- Curtains are closed\n- White noise is on\n- No lights coming from white noise machine\n- Hall white noise is on"
       },
       "tenAndGetUp": {
         "action": "A little early, but it's ok",
