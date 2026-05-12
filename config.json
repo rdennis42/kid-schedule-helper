@@ -3,7 +3,7 @@
     {
       "time": "07:00",
       "type": ["wake", "feed"],
-      "description": "Wake up, drink 4oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+      "description": "Wake up, drink 6oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
     },
     {
       "time": "8:00",
@@ -23,7 +23,7 @@
     {
       "time": "11:00",
       "type": ["wake", "feed"],
-      "description": "Wake up, drink 3oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+      "description": "Wake up, drink 4oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
     },
     {
       "time": "12:30",
@@ -43,7 +43,7 @@
     {
       "time": "15:30",
       "type": ["wake", "feed"],
-      "description": "Wake up, drink 3oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
+      "description": "Wake up, drink 4oz bottle.\n\nTip: Start warming up the bottle beforehand so that it's ready when you get him!"
     },
     {
       "time": "17:30",
